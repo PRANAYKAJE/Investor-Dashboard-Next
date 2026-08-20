@@ -16,22 +16,18 @@ export default function InvestmentsPage() {
   const [savedDeals, setSavedDeals] = useState<Deal[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // 1. Sync from LocalStorage on mount
   useEffect(() => {
     if (!isHydrated) {
       dispatch(hydrateInvestments());
     }
   }, [dispatch, isHydrated]);
 
-  // 2. Fetch full deal data for the saved IDs
   useEffect(() => {
     const fetchDeals = async () => {
-      // Don't attempt to fetch until we've read localStorage
       if (!isHydrated) return;
       
       setLoading(true);
       if (savedDealIds.length > 0) {
-        // This method must exist in src/services/dealService.ts
         const data = await dealService.getDealsByIds(savedDealIds);
         setSavedDeals(data);
       } else {
@@ -45,15 +41,14 @@ export default function InvestmentsPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
-      
-      {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">My Saved Investment</h1>
-        <p className="text-sm text-slate-400 mt-1">Track and manage your bookmarked investment opportunities.</p>
+        <h1 className="text-2xl font-bold tracking-tight" style={{ color: "var(--foreground)" }}>My Saved Investment</h1>
+        <p className="text-sm mt-1" style={{ color: "var(--muted)" }}>Track and manage your bookmarked investment opportunities.</p>
       </div>
 
-      {/* Modern UI Banner replacing the old tabs */}
-      <div className="flex items-center justify-between bg-slate-800/40 border border-slate-700/50 rounded-xl px-5 py-4 mb-6 shadow-sm">
+      <div className="flex items-center justify-between border rounded-xl px-5 py-4 mb-6 shadow-sm"
+        style={{ background: "var(--card)", borderColor: "var(--border)" }}
+      >
         <div className="flex items-center text-indigo-400 font-medium">
           <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center mr-3">
             <Bookmark className="w-4 h-4" />
@@ -65,18 +60,21 @@ export default function InvestmentsPage() {
         </span>
       </div>
 
-      {/* Content Rendering */}
       {loading || !isHydrated ? (
         <div className="flex justify-center items-center h-64">
           <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
         </div>
       ) : savedDeals.length === 0 ? (
-        <div className="bg-slate-800/50 border border-slate-700/50 border-dashed rounded-xl p-12 text-center flex flex-col items-center">
-          <div className="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4 shadow-sm border border-slate-700/50">
-            <Bookmark className="w-8 h-8 text-slate-500" />
+        <div className="border border-dashed rounded-xl p-12 text-center flex flex-col items-center"
+          style={{ background: "var(--card)", borderColor: "var(--border)" }}
+        >
+          <div className="w-16 h-16 rounded-full flex items-center justify-center mb-4 shadow-sm border"
+            style={{ background: "var(--input-bg)", borderColor: "var(--border)" }}
+          >
+            <Bookmark className="w-8 h-8" style={{ color: "var(--muted)" }} />
           </div>
-          <h3 className="text-lg font-medium text-white mb-2">No saved deals yet</h3>
-          <p className="text-slate-400 text-sm max-w-sm mb-6">
+          <h3 className="text-lg font-medium mb-2" style={{ color: "var(--foreground)" }}>No saved deals yet</h3>
+          <p className="text-sm max-w-sm mb-6" style={{ color: "var(--muted)" }}>
             Explore the deal pipeline and bookmark companies you are interested in tracking.
           </p>
           <Link 
@@ -87,7 +85,7 @@ export default function InvestmentsPage() {
           </Link>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {savedDeals.map(deal => (
             <DealCard 
               key={deal.id}

@@ -3,6 +3,7 @@
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend
 } from 'recharts';
+import { useChartTheme } from '@/hooks/useChartTheme';
 
 const data = [
   { year: 'Year 1', conservative: 5, expected: 8, optimistic: 12 },
@@ -13,17 +14,19 @@ const data = [
 ];
 
 export function ProjectionChart() {
+  const { tooltipStyle, tooltipLabelStyle, gridColor, axisTickColor, cursorFill } = useChartTheme();
+
   return (
-    <div className="h-80 w-full">
+    <div className="h-64 sm:h-80 w-full">
       <ResponsiveContainer width="100%" height="100%">
         <BarChart data={data} margin={{ top: 20, right: 0, left: -20, bottom: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#334155" />
-          <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} />
-          <YAxis axisLine={false} tickLine={false} tick={{ fill: '#94a3b8', fontSize: 12 }} tickFormatter={(val) => `${val}%`} />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={gridColor} />
+          <XAxis dataKey="year" axisLine={false} tickLine={false} tick={{ fill: axisTickColor, fontSize: 12 }} />
+          <YAxis axisLine={false} tickLine={false} tick={{ fill: axisTickColor, fontSize: 12 }} tickFormatter={(val) => `${val}%`} />
           <Tooltip 
-            cursor={{ fill: '#334155', opacity: 0.4 }}
-            contentStyle={{ backgroundColor: '#1e293b', borderColor: '#334155', color: '#fff', borderRadius: '8px' }}
-            itemStyle={{ color: '#fff' }}
+            cursor={{ fill: cursorFill, opacity: 0.4 }}
+            contentStyle={tooltipStyle}
+            itemStyle={{ color: tooltipStyle.color }}
             formatter={(value) => [`${value}%`, 'ROI']}
           />
           <Legend wrapperStyle={{ paddingTop: '20px' }} />

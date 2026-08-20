@@ -7,12 +7,11 @@ import { useRecommendationEngine, UserPreferences } from "@/hooks/useRecommendat
 import { dealService } from "@/services/dealService";
 import { Deal } from "@/types/deal";
 
-// Simulated logged-in user profile
 const currentUserProfile: UserPreferences = {
   preferredIndustries: ['SaaS', 'Fintech', 'Cleantech'],
   riskTolerance: 'Moderate',
-  maxBudget: 5.0, // $5M
-  targetROI: 15.0 // 15%
+  maxBudget: 5.0,
+  targetROI: 15.0
 };
 
 export function RecommendedDeals() {
@@ -20,7 +19,6 @@ export function RecommendedDeals() {
   const [allDeals, setAllDeals] = useState<Deal[]>([]);
   const [loading, setLoading] = useState(true);
 
-  // Fetch all available deals to feed the engine
   useEffect(() => {
     dealService.getDeals({ limit: 50 }).then(res => {
       setAllDeals(res.data);
@@ -28,24 +26,25 @@ export function RecommendedDeals() {
     });
   }, []);
 
-  // ⚡️ Pass data through our Memoized Recommendation Engine hook
   const recommendations = useRecommendationEngine(allDeals, currentUserProfile);
-  
-  // Grab only the top 4 matches for the dashboard widget
   const topPicks = recommendations.slice(0, 4);
 
   return (
-    <div className="bg-slate-800/70 backdrop-blur-md rounded-xl border border-slate-700/50 overflow-hidden shadow-sm">
-      <div className="p-5 border-b border-slate-700/50 flex justify-between items-center bg-slate-800/30">
+    <div className="backdrop-blur-md rounded-xl border overflow-hidden shadow-sm"
+      style={{ background: "var(--card)", borderColor: "var(--border)" }}
+    >
+      <div className="p-4 sm:p-5 border-b flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3"
+        style={{ borderColor: "var(--border)" }}
+      >
         <div>
-          <h3 className="text-base font-semibold text-white flex items-center gap-2">
+          <h3 className="text-base font-semibold flex items-center gap-2" style={{ color: "var(--foreground)" }}>
             <Zap className="w-4 h-4 text-amber-500 fill-amber-500" /> AI Recommended Deals
           </h3>
-          <p className="text-xs text-slate-400 mt-1">Dynamically scored against your profile</p>
+          <p className="text-xs mt-1" style={{ color: "var(--muted)" }}>Dynamically scored against your profile</p>
         </div>
         <button 
           onClick={() => router.push('/recommendations')} 
-          className="text-sm text-indigo-400 hover:text-indigo-300 font-medium flex items-center"
+          className="text-sm text-indigo-400 hover:text-indigo-300 font-medium flex items-center shrink-0"
         >
           View All <ArrowRight className="w-3 h-3 ml-1" />
         </button>
@@ -57,40 +56,42 @@ export function RecommendedDeals() {
             <Loader2 className="w-6 h-6 text-indigo-500 animate-spin" />
           </div>
         ) : (
-          <table className="w-full text-left border-collapse min-w-[600px]">
+          <table className="w-full text-left border-collapse min-w-[550px]">
             <thead>
-              <tr className="border-b border-slate-700/50 text-xs uppercase tracking-wider text-slate-400 bg-slate-900/50">
-                <th className="px-5 py-3 font-medium">Company</th>
-                <th className="px-5 py-3 font-medium">Industry</th>
-                <th className="px-5 py-3 font-medium">Target ROI</th>
-                <th className="px-5 py-3 font-medium">Match Score</th>
-                <th className="px-5 py-3 font-medium text-right">Action</th>
+              <tr className="border-b text-xs uppercase tracking-wider" style={{ borderColor: "var(--border)", color: "var(--muted)" }}>
+                <th className="px-4 sm:px-5 py-3 font-medium">Company</th>
+                <th className="px-4 sm:px-5 py-3 font-medium hidden sm:table-cell">Industry</th>
+                <th className="px-4 sm:px-5 py-3 font-medium">Target ROI</th>
+                <th className="px-4 sm:px-5 py-3 font-medium">Match Score</th>
+                <th className="px-4 sm:px-5 py-3 font-medium text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-700/50 text-sm">
+            <tbody className="divide-y text-sm" style={{ borderColor: "var(--border)" }}>
               {topPicks.map((deal) => (
-                <tr key={deal.id} className="hover:bg-slate-800/40 transition-colors">
-                  <td className="px-5 py-3">
+                <tr key={deal.id} className="hover:opacity-90 transition-opacity">
+                  <td className="px-4 sm:px-5 py-3">
                     <div className="flex items-center gap-3">
-                      <div className={`w-8 h-8 rounded bg-${deal.themeColor}-500/20 text-${deal.themeColor}-400 flex items-center justify-center font-bold`}>
+                      <div className="w-8 h-8 rounded bg-indigo-500/20 text-indigo-400 flex items-center justify-center font-bold shrink-0">
                         {deal.companyName.charAt(0)}
                       </div>
-                      <div>
-                        <p className="font-medium text-white">{deal.companyName}</p>
-                        <p className="text-xs text-slate-400">{deal.stage}</p>
+                      <div className="min-w-0">
+                        <p className="font-medium truncate" style={{ color: "var(--foreground)" }}>{deal.companyName}</p>
+                        <p className="text-xs" style={{ color: "var(--muted)" }}>{deal.stage}</p>
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3">
-                    <span className="px-2.5 py-1 bg-slate-700/50 text-slate-300 rounded-full text-xs border border-slate-600">
+                  <td className="px-4 sm:px-5 py-3 hidden sm:table-cell">
+                    <span className="px-2.5 py-1 border rounded-full text-xs"
+                      style={{ background: "var(--input-bg)", color: "var(--muted)", borderColor: "var(--border)" }}
+                    >
                       {deal.industry}
                     </span>
                   </td>
-                  <td className="px-5 py-3 text-emerald-500 font-medium">{deal.projectedROI}%</td>
-                  <td className="px-5 py-3">
+                  <td className="px-4 sm:px-5 py-3 text-emerald-500 font-medium">{deal.projectedROI}%</td>
+                  <td className="px-4 sm:px-5 py-3">
                     <div className="flex items-center gap-2">
-                      <span className="text-white font-medium w-8">{deal.matchScore}%</span>
-                      <div className="w-16 h-1.5 bg-slate-700 rounded-full overflow-hidden">
+                      <span className="font-medium w-8" style={{ color: "var(--foreground)" }}>{deal.matchScore}%</span>
+                      <div className="w-16 h-1.5 rounded-full overflow-hidden" style={{ background: "var(--input-bg)" }}>
                         <div 
                           className={`h-full rounded-full ${deal.matchScore >= 90 ? 'bg-emerald-500' : deal.matchScore >= 70 ? 'bg-indigo-500' : 'bg-amber-500'}`} 
                           style={{ width: `${deal.matchScore}%` }}
@@ -98,10 +99,11 @@ export function RecommendedDeals() {
                       </div>
                     </div>
                   </td>
-                  <td className="px-5 py-3 text-right">
+                  <td className="px-4 sm:px-5 py-3 text-right">
                     <button 
                       onClick={() => router.push(`/deals/${deal.id}`)}
-                      className="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-white rounded text-xs font-medium transition-colors"
+                      className="px-3 py-1.5 border hover:opacity-80 text-white rounded text-xs font-medium transition-colors"
+                      style={{ background: "var(--input-bg)", borderColor: "var(--border)", color: "var(--foreground)" }}
                     >
                       Details
                     </button>

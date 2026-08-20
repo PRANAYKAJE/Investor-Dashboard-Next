@@ -1,7 +1,5 @@
 import "@/app/globals.css";
-import { Sidebar } from "@/components/layout/Sidebar";
-import { Header } from "@/components/layout/Header";
-import { ReduxProvider } from "@/store/Provider"; // <-- MUST IMPORT
+import { ClientProviders } from "@/components/layout/ClientProviders";
 
 export const metadata = {
   title: "3D Bharat - Investor Dashboard",
@@ -14,19 +12,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="antialiased flex h-screen overflow-hidden bg-slate-900 text-slate-50">
-        <ReduxProvider>
-          {" "}
-          {/* <-- WRAP APP HERE */}
-          <Sidebar />
-          <main className="flex-1 flex flex-col h-full relative">
-            <Header />
-            <div className="flex-1 overflow-y-auto p-6 scroll-smooth">
-              {children}
-            </div>
-          </main>
-        </ReduxProvider>
+    <html lang="en" className="dark" suppressHydrationWarning>
+      <body className="antialiased flex h-screen overflow-hidden" style={{ background: "var(--background)", color: "var(--foreground)" }}>
+        <ClientProviders>{children}</ClientProviders>
       </body>
     </html>
   );
