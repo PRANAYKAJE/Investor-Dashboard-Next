@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { Deal, RiskLevel } from '@/types/deal';
-import { calculateMatchScore } from '@/utils/helpers/scoringEngine';
+import { calculateMatchScore } from '@/utils/scoringEngine';
 
 export interface UserPreferences {
   preferredIndustries: string[];

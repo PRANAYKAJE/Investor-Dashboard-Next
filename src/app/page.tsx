@@ -1,3 +1,5 @@
+"use client";
+
 import { Download, Wallet, Briefcase, LineChart, ShieldAlert } from "lucide-react";
 import { SummaryCard } from "@/components/dashboard/SummaryCard";
 import { GrowthChart } from "@/components/dashboard/GrowthChart";
@@ -5,6 +7,37 @@ import { IndustryChart } from "@/components/dashboard/IndustryChart";
 import { RecommendedDeals } from "@/components/dashboard/RecommendedDeals";
 
 export default function DashboardPage() {
+  
+  // Client-side export function to generate and download a CSV report
+  const handleExport = () => {
+    // 1. Define the mock data for the CSV
+    const reportData = [
+      ["Metric", "Value", "Notes"],
+      ["Total Investments", "$2.4M", "Up 12.5% vs last month"],
+      ["Active Deals", "14", "3 pending closing"],
+      ["Avg ROI Projections", "18.2%", "2.1% Above target"],
+      ["Risk Profile", "Moderate", "Optimal range"]
+    ];
+
+    // 2. Convert the array into a CSV string format
+    const csvContent = reportData.map(row => row.join(",")).join("\n");
+
+    // 3. Create a Blob and generate a temporary download link
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    
+    // 4. Trigger the download programmatically
+    const link = document.createElement("a");
+    link.href = url;
+    link.setAttribute("download", "3D_Bharat_Portfolio_Report.csv");
+    document.body.appendChild(link);
+    link.click();
+    
+    // 5. Cleanup
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
+
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
       
@@ -14,7 +47,11 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-bold text-white tracking-tight">Overview</h1>
           <p className="text-sm text-slate-400 mt-1">Track your portfolio performance and market trends.</p>
         </div>
-        <button className="flex items-center px-4 py-2 bg-indigo-500 hover:bg-indigo-600 text-white text-sm font-medium rounded-lg shadow-lg shadow-indigo-500/20 transition-all">
+        {/* Added onClick handler to the button */}
+        <button 
+          onClick={handleExport}
+          className="flex items-center px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium rounded-lg shadow-lg shadow-indigo-500/20 transition-all active:scale-95"
+        >
           <Download className="w-4 h-4 mr-2" /> Export Report
         </button>
       </div>
@@ -37,7 +74,7 @@ export default function DashboardPage() {
         />
         <SummaryCard 
           title="Risk Profile" value="Moderate" progress={60}
-          icon={<ShieldAlert className="w-16 h-16 text-amber-500" />}
+          icon={<ShieldAlert className="w-15 h-15 text-amber-500" />}
         />
       </div>
 

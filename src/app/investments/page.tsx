@@ -6,7 +6,7 @@ import { hydrateInvestments } from "@/store/investmentSlice";
 import { dealService } from "@/services/dealService";
 import { Deal } from "@/types/deal";
 import { DealCard } from "@/components/dashboard/DealCard";
-import { Loader2, Bookmark, FolderOpen } from "lucide-react";
+import { Loader2, Bookmark } from "lucide-react";
 import Link from "next/link";
 
 export default function InvestmentsPage() {
@@ -45,27 +45,34 @@ export default function InvestmentsPage() {
 
   return (
     <div className="space-y-6 animate-in fade-in duration-500">
+      
+      {/* Page Header */}
       <div>
-        <h1 className="text-2xl font-bold text-white tracking-tight">My Pipeline</h1>
-        <p className="text-sm text-slate-400 mt-1">Manage your saved interests and active investments.</p>
+        <h1 className="text-2xl font-bold text-white tracking-tight">My Saved Investment</h1>
+        <p className="text-sm text-slate-400 mt-1">Track and manage your bookmarked investment opportunities.</p>
       </div>
 
-      <div className="flex border-b border-slate-700/50 mb-6">
-        <button className="px-6 py-3 font-medium text-sm text-indigo-400 border-b-2 border-indigo-500 flex items-center">
-          <Bookmark className="w-4 h-4 mr-2" /> Saved Interests ({savedDealIds.length})
-        </button>
-        <button className="px-6 py-3 font-medium text-sm text-slate-400 hover:text-white transition-colors flex items-center opacity-50 cursor-not-allowed" title="Coming soon">
-          <FolderOpen className="w-4 h-4 mr-2" /> Active Portfolio (0)
-        </button>
+      {/* Modern UI Banner replacing the old tabs */}
+      <div className="flex items-center justify-between bg-slate-800/40 border border-slate-700/50 rounded-xl px-5 py-4 mb-6 shadow-sm">
+        <div className="flex items-center text-indigo-400 font-medium">
+          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 flex items-center justify-center mr-3">
+            <Bookmark className="w-4 h-4" />
+          </div>
+          Saved Interests
+        </div>
+        <span className="bg-indigo-500/20 border border-indigo-500/30 text-indigo-300 py-1 px-3 rounded-full text-xs font-semibold tracking-wide">
+          {savedDealIds.length} {savedDealIds.length === 1 ? 'Deal' : 'Deals'}
+        </span>
       </div>
 
+      {/* Content Rendering */}
       {loading || !isHydrated ? (
         <div className="flex justify-center items-center h-64">
           <Loader2 className="w-8 h-8 text-indigo-500 animate-spin" />
         </div>
       ) : savedDeals.length === 0 ? (
         <div className="bg-slate-800/50 border border-slate-700/50 border-dashed rounded-xl p-12 text-center flex flex-col items-center">
-          <div className="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-slate-800 rounded-full flex items-center justify-center mb-4 shadow-sm border border-slate-700/50">
             <Bookmark className="w-8 h-8 text-slate-500" />
           </div>
           <h3 className="text-lg font-medium text-white mb-2">No saved deals yet</h3>
@@ -74,7 +81,7 @@ export default function InvestmentsPage() {
           </p>
           <Link 
             href="/explorer" 
-            className="px-6 py-2 bg-indigo-500 hover:bg-indigo-600 text-white font-medium rounded-lg transition-colors inline-block"
+            className="px-6 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-medium rounded-lg transition-all shadow-lg shadow-indigo-500/20 active:scale-95 inline-block"
           >
             Explore Deals
           </Link>
